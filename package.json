@@ -89,6 +89,9 @@
         "npm run generate-docs",
         "npm run build"
       ]
+    },
+    "git": {
+      "tagName": "${version}"
     }
   }
 }
