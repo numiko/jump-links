@@ -45,7 +45,6 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@j-ulrich/release-it-regex-bumper": "^5.6.0",
     "@playwright/test": "^1.65.2",
     "@stylistic/eslint-plugin": "^5.6.1",
     "@types/node": "^26.2.0",
@@ -61,17 +60,6 @@
   },
   "release-it": {
     "$schema": "https://unpkg.com/release-it/schema/release-it.json",
-    "plugins": {
-      "@j-ulrich/release-it-regex-bumper": {
-        "out": [
-          {
-            "file": "README.md",
-            "search": "\\d+-\\d+-\\d+",
-            "replace": "{{major}}-{{minor}}-{{patch}}"
-          }
-        ]
-      }
-    },
     "npm": {
       "publish": true,
       "publishArgs": [
