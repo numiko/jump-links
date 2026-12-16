@@ -40,5 +40,3 @@ npx playwright test --headed --workers=1     # run the suite in a visible browse
 npx playwright test -g "Link click" --headed # only run tests whose name matches
 npx playwright test -g "Link click" --debug  # step through tests with the Playwright Inspector
 ```
-
-**One test is expected to fail.** `focus moves to the section when a link is clicked` is marked with `test.fail` because of a known bug: the module removes the section's temporary `tabindex` straight after focusing it, so the browser moves focus back to `<body>`. Remove `test.fail` once the bug is fixed.

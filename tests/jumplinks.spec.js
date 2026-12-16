@@ -198,10 +198,9 @@ test.describe('Link click', () => {
   });
 
   test('focus moves to the section when a link is clicked', async ({ page }) => {
-    test.fail(true, 'Known bug: the temporary tabindex is removed straight after focusing the section, so Chromium moves focus back to <body>');
-
     // Arrange
     const dropdown = page.locator(`${NAV} details`);
+    const section = page.locator('#section3');
     await page.evaluate(scrollEdgeTo, { selector: START_TRIGGER, offset: -100 });
 
     // Act
@@ -209,7 +208,14 @@ test.describe('Link click', () => {
     await dropdown.locator('[href="#section3"]').click();
 
     // Assert
-    await expect(page.locator('#section3')).toBeFocused();
+    await expect(section).toBeFocused();
+
+    // Act
+    await page.keyboard.press('Tab');
+
+    // Assert the temporary tabindex is removed once focus moves away
+    await expect(section).not.toBeFocused();
+    await expect(section).not.toHaveAttribute('tabindex');
   });
 
   test('active section only updates once the smooth scroll has finished', async ({ page }) => {
