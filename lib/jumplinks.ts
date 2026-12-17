@@ -310,15 +310,12 @@ class JumpLinks {
       block: 'start'
     });
 
-    // Temporarily make the target focusable if it isn't already
-    const hadTabIndex = target.hasAttribute('tabindex');
-    if (!hadTabIndex) {
+    // Temporarily make the target focusable if it isn't already, until focus moves away
+    if (!target.hasAttribute('tabindex')) {
       target.setAttribute('tabindex', '-1');
+      target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
     }
     target.focus({ preventScroll: true });
-    if (!hadTabIndex) {
-      target.removeAttribute('tabindex');
-    }
 
     this.options.onLinkClick({ link, target });
   };
